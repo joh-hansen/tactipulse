@@ -115,15 +115,18 @@ namespace TactiPulse
 
         private void BuildEnemies(EnemySpec[] specs)
         {
-            var hostileTexture = Resources.Load<Texture2D>("Art/Characters/Hostile_TopDown");
+            var modelResource = "Characters/Superhero_Male_FullBody";
             for (var i = 0; i < specs.Length; i++)
             {
                 var spec = specs[i];
                 var root = new GameObject($"Hostile Soldier {i + 1}");
                 root.transform.SetParent(stageRoot, false);
                 root.transform.position = spec.Patrol[0];
-                var visual = CreateCharacterSprite(root.transform, $"Hostile Combat Render {i + 1}",
-                    hostileTexture, 520f, 0.78f + i * 0.012f);
+                // Alternate the included CC0 male/female humanoid base models
+                // so the hostile squad is visually distinguishable.
+                var resource = i % 2 == 0 ? modelResource : "Characters/Superhero_Female_FullBody";
+                var visual = CreateCharacterModel(root.transform, $"Hostile Human Model {i + 1}",
+                    resource, enemyMaterial, new Vector3(0.72f, 1.68f + i * 0.025f, 0.72f));
                 var enemy = new Enemy
                 {
                     Root = root.transform,
