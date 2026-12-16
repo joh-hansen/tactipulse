@@ -127,12 +127,15 @@ namespace TactiPulse
             var factor = targetSize.y / Mathf.Max(0.01f, bounds.size.y);
             instance.transform.localScale = Vector3.one * factor;
 
-            foreach (var renderer in renderers)
+            // Keep the FBX-authored materials and texture assignments. Replacing
+            // every submesh with the arena's single combat material would flatten
+            // the character's authored surface detail and can remove skin/clothing
+            // separation. The material parameter remains available for future
+            // fallback models that do not ship with embedded materials.
+            if (material != null && renderers.Length == 0)
             {
-                var slots = Mathf.Max(1, renderer.sharedMaterials.Length);
-                var materials = new Material[slots];
-                for (var i = 0; i < slots; i++) materials[i] = material;
-                renderer.sharedMaterials = materials;
+                var fallback = instance.GetComponentInChildren<Renderer>(true);
+                if (fallback != null) fallback.sharedMaterial = material;
             }
 
             // Character meshes imported from the CC0 Quaternius base pack are
