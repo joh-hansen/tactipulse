@@ -52,6 +52,7 @@ namespace TactiPulse
         {
             var shell = CreateTownPrimitive(PrimitiveType.Cube, label, center, size, townConcrete);
             shell.transform.localScale = size;
+            var facadeSign = center.z >= 0f ? -1f : 1f;
             var windowRows = Mathf.Max(1, Mathf.RoundToInt(size.y / 0.85f));
             for (var row = 0; row < windowRows; row++)
             {
@@ -62,7 +63,7 @@ namespace TactiPulse
                 {
                     var x = center.x + (col - (count - 1) * 0.5f) * (size.x / (count + 0.4f));
                     CreateTownPrimitive(PrimitiveType.Cube, label + " Window",
-                        new Vector3(x, y, center.z - size.z * 0.5f - 0.012f),
+                        new Vector3(x, y, center.z + facadeSign * (size.z * 0.5f + 0.012f)),
                         new Vector3(0.34f, 0.28f, 0.025f), townWindow);
                 }
             }
@@ -72,7 +73,7 @@ namespace TactiPulse
                 new Vector3(center.x, center.y + size.y * 0.5f + 0.07f, center.z),
                 new Vector3(size.x + 0.12f, 0.14f, size.z + 0.12f), townDark);
             CreateTownPrimitive(PrimitiveType.Cube, label + " Shopfront",
-                new Vector3(center.x, 0.28f, center.z - size.z * 0.5f - 0.035f),
+                new Vector3(center.x, 0.28f, center.z + facadeSign * (size.z * 0.5f + 0.035f)),
                 new Vector3(size.x * 0.68f, 0.52f, 0.05f), townDark);
         }
 
