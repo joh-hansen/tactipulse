@@ -107,6 +107,7 @@ namespace TactiPulse
             InitializeFx();
             BuildLighting();
             BuildArena();
+            BuildUrbanEnvironment();
             BuildPlayer();
             InitializeBooth();
             LoadStage(0);
@@ -344,8 +345,8 @@ namespace TactiPulse
             root.transform.SetParent(transform);
             root.transform.position = TactiPulseArenaConfig.PlayerSpawn;
             player = root.transform;
-            playerVisual = CreateCharacterSprite(root.transform, "Operative Combat Render",
-                Resources.Load<Texture2D>("Art/Characters/Operative_TopDown"), 520f, 0.55f);
+            playerVisual = CreateCharacterModel(root.transform, "Operative Human Model",
+                "Characters/Superhero_Male_FullBody", playerMaterial, new Vector3(0.72f, 1.72f, 0.72f));
             var muzzle = new GameObject("Operative Muzzle");
             muzzle.transform.SetParent(root.transform, false);
             muzzle.transform.localPosition = new Vector3(0.5f, 0.78f, 0.72f);
@@ -371,19 +372,26 @@ namespace TactiPulse
         {
             if (arenaCamera == null) return;
             var facing = Quaternion.LookRotation(-arenaCamera.transform.forward, arenaCamera.transform.up);
+            // Only legacy 2D sprites billboard toward the camera. Humanoid 3D
+            // models retain their world-facing rotation so aiming and patrol
+            // direction remain visible to the player.
             if (playerVisual != null)
             {
-                playerVisual.rotation = facing;
-                var playerRenderer = playerVisual.GetComponent<SpriteRenderer>();
-                if (playerRenderer != null && Mathf.Abs(player.forward.x) > 0.08f)
-                    playerRenderer.flipX = player.forward.x < 0f;
+                var playerRenderer = playerVisual.GetComponentInChildren<SpriteRenderer>();
+                if (playerRenderer != null)
+                {
+                    playerVisual.rotation = facing;
+                    if (Mathf.Abs(player.forward.x) > 0.08f)
+                        playerRenderer.flipX = player.forward.x < 0f;
+                }
             }
             foreach (var enemy in enemies)
             {
                 if (enemy.Visual == null) continue;
+                var enemyRenderer = enemy.Visual.GetComponentInChildren<SpriteRenderer>();
+                if (enemyRenderer == null) continue;
                 enemy.Visual.rotation = facing;
-                var enemyRenderer = enemy.Visual.GetComponent<SpriteRenderer>();
-                if (enemyRenderer != null && Mathf.Abs(enemy.Root.forward.x) > 0.08f)
+                if (Mathf.Abs(enemy.Root.forward.x) > 0.08f)
                     enemyRenderer.flipX = enemy.Root.forward.x < 0f;
             }
         }
