@@ -71,7 +71,7 @@ Difficulty is a multiplier profile over the authored arenas (`Scripts/Core/Tacti
 
 Score values and performance-title rules live in `Scripts/Core/TactiPulseScoring.cs`; arena tuning lives in `Scripts/Core/TactiPulseArenaStages.cs`.
 
-The operative stays inside the arena and cannot pass through the three authored cover volumes. Hostiles patrol, face their travel or firing direction, stop shooting when cover blocks line of sight, and fire red projectiles when the player is exposed. Player and hostile projectiles collide with cover. Entering the red projected hazard drains suit energy continuously. After all hostiles are eliminated, reach the green extraction core to finish the arena.
+The operative and hostile squad use the included CC0 humanoid 3D base models rather than flat character sprites. The first urban environment pass adds procedural low-rise building facades, street markings, a utility-van silhouette and barriers around the tactical arena; these are a lightweight blockout, not final photorealistic environment assets. The operative stays inside the arena and cannot pass through the three authored cover volumes. Hostiles patrol, face their travel or firing direction, stop shooting when cover blocks line of sight, and fire red projectiles when the player is exposed. Player and hostile projectiles collide with cover. Entering the red projected hazard drains suit energy continuously. After all hostiles are eliminated, reach the green extraction core to finish the arena.
 
 Gamepad input may be added after keyboard play is stable. Mobile touch controls are not part of the first hackathon scope.
 
